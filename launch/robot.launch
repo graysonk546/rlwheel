@@ -1,8 +1,39 @@
 
 <launch>
-   <node pkg="rlwheel"
-         type="controller.py"
-         name="controller" 
-         output="screen">
-   </node>
+      <!-- world launch file -->
+	<include file="$(find gazebo_ros)/launch/empty_world.launch">
+		<env name="GAZEBO_RESOURCE_PATH" value="$(find rlwheel)"/>
+		<arg name="world_name" value="$(find rlwheel)/worlds/rlwheel.world"/>
+		<arg name="gui" value="true"/>
+	</include>
+
+      <!-- wheel controller node -->
+	<node pkg="rlwheel" type="controller.py" name="controller" output="screen"/>
+
+      <!-- robot urdf spawner node -->
+      <arg name="rlwheel_model" default="$(find rlwheel)/urdf/robot.urdf.xacro"/>
+      <param name="robot_description" command="$(find xacro)/xacro $(arg rlwheel_model)"/>
+      <node name="urdf_spawner"
+            pkg="gazebo_ros"
+            type="spawn_model"
+            args="-unpause -urdf -model rlwheel -param robot_description"
+            respawn="false"
+            output="screen"/>
+
+      <!-- controllers spawner node -->
+      <rosparam file="$(find rlwheel)/config/config.yaml" command="load"/>
+      <node name="controller_spawner"
+            pkg="controller_manager"
+            type="spawner"
+            ns="/rlwheel"
+            args="wheel_velocity_controller joint_state_controller"/>
+
+      <!-- robot state publisher spawner -->
+      <node name="robot_state_publisher"
+            pkg="robot_state_publisher"
+            type="robot_state_publisher"
+            respawn="false"
+            output="screen">
+            <remap from="/joint_states" to="/rlwheel/joint_states"/>
+      </node>
 </launch>

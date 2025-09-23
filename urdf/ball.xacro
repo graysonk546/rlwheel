@@ -1,0 +1,24 @@
+<?xml version="1.0" ?>
+
+<robot name="ball_model" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <xacro:include filename="$(find rlwheel)/urdf/macros.xacro"/>
+
+    <xacro:property name="ball_radius" value="0.015"/>
+    <xacro:property name="ball_mass" value="0.1"/>
+
+    <link name="ball">
+        <xacro:sphere_inertial name="ball" m="${ball_mass}" r="${ball_radius}"/>
+        <!-- Part base -->
+        <visual>
+            <geometry>
+                <sphere radius="${ball_radius}"/>
+            </geometry>
+        </visual>
+        <collision>
+            <geometry>
+                <sphere radius="${ball_radius}"/>
+            </geometry>
+        </collision>
+    </link>
+</robot>

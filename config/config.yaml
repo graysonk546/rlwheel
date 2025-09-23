@@ -1,0 +1,16 @@
+rlwheel:
+
+  joint_state_controller:
+    type: joint_state_controller/JointStateController
+    publish_rate: 20
+
+  wheel_velocity_controller:
+    type: velocity_controllers/JointVelocityController
+    joint: wheel_joint
+
+  gazebo_ros_control:
+    pid_gains:
+      wheel_joint:
+        p: 1.0
+        i: 0.0
+        d: 0.0

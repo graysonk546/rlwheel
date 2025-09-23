@@ -1,0 +1,13 @@
+
+<launch>
+    <arg name="init_pose"/>
+    <!-- ball urdf spawner node -->
+    <arg name="ball_model" default="$(find rlwheel)/urdf/ball.xacro"/>
+    <param name="ball_description" command="$(find xacro)/xacro $(arg ball_model)"/>
+    <node name="ball_spawner"
+        pkg="gazebo_ros"
+        type="spawn_model"
+        args="$(arg init_pose) -unpause -urdf -model ball -param ball_description"
+        respawn="false"
+        output="screen"/>
+</launch>
